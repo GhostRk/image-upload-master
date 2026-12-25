@@ -1,11 +1,11 @@
-
-const footer = () => {
+function Footer() {
   return (
-    <footer>
-      <p>&copy; 2024 Image Upload App. All rights reserved.</p>
+    <footer className="site-footer">
+      <p>© {new Date().getFullYear()} Image upload</p>
+      <span>Made for images that need to move.</span>
     </footer>
-  )
+  );
 }
 
-export default footer
+export default Footer;
 

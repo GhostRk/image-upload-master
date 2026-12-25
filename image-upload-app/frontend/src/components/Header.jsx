@@ -1,19 +1,13 @@
-import { useState } from 'react';
-
-const Header = () => {
-  const [theme, setTheme] = useState('light');
-
-  function handleThemeToggle() {
-    setTheme(theme === 'light' ? 'dark' : 'light');
-    console.log(`Theme changed to ${theme}`);
-  }
-
+function Header() {
   return (
-    <header>
-      <h1>Image Upload App</h1>
-      {<button onClick={handleThemeToggle}>Toggle Theme</button>}
+    <header className="site-header">
+      <a className="brand" href="/" aria-label="Image Upload home">
+        <span className="brand-mark" aria-hidden="true">I</span>
+        <span>Image upload</span>
+      </a>
+      <span className="header-label">A SMALL IMAGE TOOL</span>
     </header>
-  )
+  );
 }
 
 export default Header;
