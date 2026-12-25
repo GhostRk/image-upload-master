@@ -8,13 +8,17 @@ async function saveImage(req, res, next) {
      if (!image) {
         return res.status(400).json({ message: 'No image file provided' });
      }
-     const imageData = Image.create({
+     const imageData = await Image.create({
         data: image.buffer,
         contentType: image.mimetype,
         originalName: image.originalname,
      });
  
-    return res.status(201).json({id: image._id, message: 'Image uploaded',});
+    return res.status(201).json({
+      id: imageData._id,
+      originalName: imageData.originalName,
+      message: 'Image uploaded',
+    });
     } 
         
         catch (error) {
